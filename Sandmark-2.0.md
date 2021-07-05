@@ -97,6 +97,32 @@ different test results, and for report generation. Finally, we have
 the AI/ML module that is used to suggest enhancements and improvements
 to the design and the system.
 
+## Visualization
+
+The JupyterHub notebook for sequential and parallel benchmarks are available for analyzing the benchmark results. In future, we should be able to create a JSON template for Grafana, where the data can be fetched from the archival system, and executed with the notebooks. An interactive option should be possible with the notebooks, and also for nightly report generation. In future, AI/ML techniques are to be incorporated into the pipeline for deeper understanding of the system.
+
+The Sandmark nightly report generation for N+1 and N commits using the JupyterHub notebook, and Grafana dashboard with information on macro-, micro-, and nano-benchmark results are two important features.
+
+## Plan
+
+The proposed implementation can be worked upon in multiple phases, in a bottom-up order to ensure that the solution is feasible. The different phases are listed below.
+
+*Phase 0* The end-to-end pipeline test is to be performed with the proposed tools to ensure that it is possible to implement the solution, from building the compiler, to generating a set of benchmark results.
+
+*Phase 1* Different Multicore OCaml compiler variants and options need to be tested to see if they can be built with ocaml-compiler.
+
+*Phase 2* Benchmarks along with their dependencies need to be built on this new environment, and .bench result files need to be generated and verified.
+
+*Phase 3* User configuration with examples and documentation to design an experiment, and provide the necessary and sufficient input for running the benchmarks.
+
+*Phase 4* Study of OCurrent, OCaml-CI and OCluster to be able to orchestrate deployment of the compiler setup, along with the required benchmarks provided by the user and to generate output results.
+
+*Phase 5* The use of various visualization tools to project the benchmark results to make it meaningful to the user for analysis and introspection.
+
+*Phase 6* The use AI/ML techniques to provide improvements to the system, and configuration for performance and optimization.
+
+The steps in Phase 1-5, can be repeated when the user requirements change, or there is room for improvement over time. 
+
 ## References
 
 * Sandmark 2.0 presentation
@@ -107,6 +133,12 @@ to the design and the system.
 $ git clone https://github.com/shakthimaan/sandmark.git
 $ git checkout 2.0.0-alpha+001
 ```
+
+* dunemark
+  Source: https://github.com/stedolan/sandmark/tree/dunemark
+
+* Sandmark Nightly
+  Source: https://github.com/ocaml-bench/sandmark-nightly
 
 * orun
   Source: https://github.com/ocaml-bench/orun
