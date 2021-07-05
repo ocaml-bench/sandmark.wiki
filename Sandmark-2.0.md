@@ -45,7 +45,9 @@ The different characteristics can be worked in parallel, if required, but, the p
 
 ## Architecture 
 
-The proposed design has a layered architecture. At the core is the Multicore OCaml compiler setup and environment. The different variants and compiler options can be provided for testing. At the next higher level, are the list of benchmarks and possible combinations of them supplied to evaluate the compiler. The scheduler is responsible for executing the benchmark runs based on the design experiments of choice for different hardware requirements, and compilers. The visualization module provides a means to analyze the different test results, and for report generation. Finally, we have the AI/ML module that is used to suggest enhancements and improvements to the design and the system.
+The proposed design has a layered architecture as shown in the illustration:
+
+At the core is the Multicore OCaml compiler setup and environment. The different variants and compiler options can be provided for testing. At the next higher level, are the list of benchmarks and possible combinations of them supplied to evaluate the compiler. The scheduler is responsible for executing the benchmark runs based on the design experiments of choice for different hardware requirements, and compilers. The visualization module provides a means to analyze the different test results, and for report generation. Finally, we have the AI/ML module that is used to suggest enhancements and improvements to the design and the system.
 
 ## References
 
