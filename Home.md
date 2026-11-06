@@ -18,3 +18,7 @@ We have developer meetings every week, on Tuesday 4:30 – 5:00pm Sydney time, w
 
 ### Roadmap
 
+[Current roadmap](https://github.com/ocaml-bench/sandmark/wiki/Sandmark-3.0)
+
+#### Old Roadmaps
+* [Plan for sandmark 2.0](https://github.com/ocaml-bench/sandmark/wiki/Sandmark-2.0)
