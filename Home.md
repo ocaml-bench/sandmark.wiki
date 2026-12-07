@@ -12,8 +12,6 @@ Dev meetings 🐫🐫🐫
 
 We have developer meetings every week, on Tuesday 4:30 – 5:00pm Sydney time, with the core people working on the project.
 
-### Minutes
-
 -----------------
 
 ### Roadmap
