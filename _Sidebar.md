@@ -1,7 +1,7 @@
 **[Home](Home)**
-* [Zulip Chat](Home#zulip-chat-)
-* [Dev meetings](Home#dev-meetings-)
-* [Schedule](Home#schedule-)
+* [Zulip Chat 💬](Home#zulip-chat-)
+* [Dev meetings 🐫🐫🐫](Home#dev-meetings-)
+* [Schedule 📆](Home#schedule-)
 * [Roadmap](Home#roadmap)
 
 **[Sandmark 3.0](Sandmark-3.0)** (current)
