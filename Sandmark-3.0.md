@@ -1,3 +1,5 @@
+# OCaml Benchmarking Infrastructure Overview
+
 **Sandmark 3.0** aims to evolve the existing [sandmark](https://github.com/ocaml-bench/sandmark) benchmarking system into a comprehensive, community-facing OCaml performance tracking system, covering the existing suite of sandmark benchmarks, extending sandmark to include macro benchmarks for realistic applications written in OCaml, and providing infrastructure for future benchmarking efforts. 
 
 The motivation for this project is founded in the short comings with the previous version of Sandmark, raised in [The Saga of Multicore OCaml @ REBASE'25](https://www.youtube.com/watch?v=6VeJdUNhay4&list=PLyrlk8Xaylp6js0q_dWaG_6PuGrp76K8S&index=2&t=2s), and other improvements based on the experience working on Multicore OCaml. See [Sandmark 2.0](https://github.com/ocaml-bench/sandmark/wiki/Sandmark-2.0) for the previous roadmap.
@@ -57,6 +59,8 @@ We also recognise certain things as non-goals or out of scope, for this work:
 
 ## Roadmap
 
+The following layouts our high-level plans, separated into multiple pieces that *might* worked on in parallel. The pieces are sequenced in rough dependency order, so that earlier developments are expected to make the subsequent ones easier to deliver and secured with more robust foundations. This roadmap's accuracy represents our best effort, we expect it to change and evolve based on feedback from the community.
+
 1. <a id="step-1"></a>Project discovery, learning from previous edition of Sandmark and doing Proof-of-Concept work to understand the new requirements.
    1. <a id="step-1-1"></a>Build Proof-of-concept based on running-ng, a similar tool used in DaCapo Benchmark work
 
@@ -105,37 +109,37 @@ We also recognise certain things as non-goals or out of scope, for this work:
 
 ## Status at a glance
 
-| Step                                                   | State         | What is left                                    |
-|--------------------------------------------------------|---------------|-------------------------------------------------|
-| [1](#step-1) Discovery                                 | Done, Q1 2026 |                                                 |
-| [1.1](#step-1-1) Proof of concept on running-ng        | Done, Q1 2026 |                                                 |
-| [2.1](#step-2-1) Recover Sandmark benchmarks           | Done, Q1 2026 | Maintenance only                                |
-| [2.2](#step-2-2) Initial macro suite                   | Done, Q3 2026 |                                                 |
-| [2.3](#step-2-3) OxCaml support for macro benchmarks   | Done, Q4 2026 | Maintenance, weekly OxCaml pin bump             |
-| [2.4](#step-2-4) Ongoing evaluation                    | Active        | Evaluating new benchmarks e.g compaction, multi-domain |
-| [3](#step-3) Reliable PMU data                         | Done, Q3 2026 |                                                 |
-| [3.1](#step-3-1) Validate runtime events               | Active        | Initial target accurate metrics                 |
-| [3.2](#step-3-2) Improve olly                          | Active        | Working towards 0.5.5 release                   |
-| [3.3](#step-3-3) Maintain runtime events               | Ongoing       |                                                 |
-| [3.4](#step-3-4) Downstream to OxCaml                  | Not started   |                                                 |
-| [4](#step-4) Local-first on Linux                      | Done, Q2 2026 | Maintenance only                                |
-| [4.1](#step-4-1) macOS                                 | In progress   | mperf counter backend (running-ng#59)           |
-| [4.2](#step-4-2) FreeBSD                               | Done, Q3 2026 |                                                 |
-| [5.1](#step-5-1) Visualisation requirements and POC    | Done, Q3 2026 |                                                 |
-| [5.2](#step-5-2) Initial visualisations                | Not started   |                                                 |
-| [5.3](#step-5-3) Evaluation and refinement             | Not started   |                                                 |
-| [6.1](#step-6-1) Decommission sandmark.tarides.com     | In progress   | Repurpose its machines as benchmark runners     |
-| [6.2](#step-6-2) Repeatable runners                    | Not started   |                                                 |
-| [6.3](#step-6-3) Service with GitHub and CLI           | Not started   |                                                 |
-| [6.4](#step-6-4) Evaluation and compiler work          | Ongoing       | Initial results shared on PRs and meetings      |
-| [6.5](#step-6-5) Linux ARM64 runners                   | Ongoing       | Identify suitable hardware                      |
-| [7.1](#step-7-1) Synchronise pass timings work         | Design only   | OxCaml prototype, then the OCaml port           |
-| [7.2](#step-7-2) Capture make-based OCaml builds       | Proposed      | Tooling not started                             |
-| [7.3](#step-7-3) Capture dune-based OxCaml builds      | Proposed      | Tooling not started                             |
-| [7.4](#step-7-4) Compiler performance suite            | Not started   |                                                 |
-| [7.5](#step-7-5) Further work, visualisations, metrics | Not started   |                                                 |
-| [8.1](#step-8-1) Windows                               | Not planned   |                                                 |
-| [8.2](#step-8-2) Memory-constrained and unikernels     | Future work   |                                                 |
-| [8.3](#step-8-3) GC parameter guidance                 | Future work   |                                                 |
-| [8.4](#step-8-4) USDT probes in the runtime            | Future work   |                                                 |
-| [8.5](#step-8-5) Future tools and runtime events       | Future work   |                                                 |
+| Step                                                   | State         |
+|--------------------------------------------------------|---------------|
+| [1](#step-1) Discovery                                 | Done, Q1 2026 |
+| [1.1](#step-1-1) Proof of concept on running-ng        | Done, Q1 2026 |
+| [2.1](#step-2-1) Recover Sandmark benchmarks           | Done, Q1 2026 |
+| [2.2](#step-2-2) Initial macro suite                   | Done, Q3 2026 |
+| [2.3](#step-2-3) OxCaml support for macro benchmarks   | Done, Q4 2026 |
+| [2.4](#step-2-4) Ongoing evaluation                    | Active        |
+| [3](#step-3) Reliable PMU data                         | Done, Q3 2026 |
+| [3.1](#step-3-1) Validate runtime events               | Active        |
+| [3.2](#step-3-2) Improve olly                          | Active        |
+| [3.3](#step-3-3) Maintain runtime events               | Active        |
+| [3.4](#step-3-4) Downstream to OxCaml                  | Active        |
+| [4](#step-4) Local-first on Linux                      | Done, Q2 2026 |
+| [4.1](#step-4-1) macOS                                 | Active        |
+| [4.2](#step-4-2) FreeBSD                               | Done, Q3 2026 |
+| [5.1](#step-5-1) Visualisation requirements and POC    | Done, Q3 2026 |
+| [5.2](#step-5-2) Initial visualisations                | Active        |
+| [5.3](#step-5-3) Evaluation and refinement             | Not Started   |
+| [6.1](#step-6-1) Decommission sandmark.tarides.com     | Done, Q4 2026 |
+| [6.2](#step-6-2) Repeatable runners                    | Active        |
+| [6.3](#step-6-3) Service with GitHub and CLI           | Active        |
+| [6.4](#step-6-4) Evaluation and compiler work          | Active        |
+| [6.5](#step-6-5) Linux ARM64 runners                   | Not Started   |
+| [7.1](#step-7-1) Synchronise pass timings work         | Not Started   |
+| [7.2](#step-7-2) Capture make-based OCaml builds       | Not Started   |
+| [7.3](#step-7-3) Capture dune-based OxCaml builds      | Not Started   |
+| [7.4](#step-7-4) Compiler performance suite            | Not Started   |
+| [7.5](#step-7-5) Further work, visualisations, metrics | Not Started   |
+| [8.1](#step-8-1) Windows                               | Future Work   |
+| [8.2](#step-8-2) Memory-constrained and unikernels     | Future Work   |
+| [8.3](#step-8-3) GC parameter guidance                 | Future Work   |
+| [8.4](#step-8-4) USDT probes in the runtime            | Future Work   |
+| [8.5](#step-8-5) Future tools and runtime events       | Future Work   |
