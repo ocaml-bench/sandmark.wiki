@@ -11,7 +11,7 @@ The motivation for this project is founded in the short comings with the previou
 * [Deliverables](#deliverables)
 * [Roadmap](#roadmap)
     * ✅ [1. Project discovery](#step-1)
-    * 🚧 [2. Benchmarking suites](#step-2)
+    * ✅ [2. Benchmarking suites](#step-2)
     * 🚧 [3. Validating tools and runtime facilities](#step-3)
     * 🚧 [4. Local-first CI](#step-4)
     * 🚧 [5. Visualisations](#step-5)
