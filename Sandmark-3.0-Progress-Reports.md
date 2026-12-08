@@ -23,11 +23,11 @@
     * 🚧 [6.4 Ongoing evaluation and application to compiler work](#64-ongoing-evaluation-and-application-to-compiler-work)
     * 🗺️ [6.5 Linux ARM64 runners and hardware](#65-linux-arm64-runners-and-hardware)
 * 🗺️ [7. Compiler throughput](#7-compiler-throughput)
-    * 🗺️ [7.1 Synchronising compiler pass timings work](#71-synchronising-compiler-pass-timings-work)
-    * 🗺️ [7.2 Tooling for make-based OCaml builds](#72-tooling-for-make-based-ocaml-builds)
-    * 🗺️ [7.3 Tooling for dune-based OxCaml builds](#73-tooling-for-dune-based-oxcaml-builds)
-    * 🗺️ [7.4 Compiler performance suite](#74-compiler-performance-suite)
-    * 🗺️ [7.5 Further work, visualisations and metrics](#75-further-work-visualisations-and-metrics)
+    * [7.1 Synchronising compiler pass timings work](#71-synchronising-compiler-pass-timings-work)
+    * [7.2 Tooling for make-based OCaml builds](#72-tooling-for-make-based-ocaml-builds)
+    * [7.3 Tooling for dune-based OxCaml builds](#73-tooling-for-dune-based-oxcaml-builds)
+    * [7.4 Compiler performance suite](#74-compiler-performance-suite)
+    * [7.5 Further work, visualisations and metrics](#75-further-work-visualisations-and-metrics)
 * 🗺️ [8. Future work](#8-future-work)
 
 ✅ done · 🚧 in progress · 🗺️ planned or not started
