@@ -194,6 +194,7 @@ Terms used consistently in this document (and, ideally, in discussions about it)
 | **opam switch** | An installed compiler and its packages | opam |
 | **variant** | A non-standard compiler configuration, e.g. flambda or frame pointers. The allowed variants are listed in service configuration, and their order fixes the suffix of a runtime's name | opam |
 | **runtime** | One compiler to benchmark: a compiler version or commit plus any variants, e.g. `ocaml-5.4.1-fp-flambda` | running-ng |
+| **suite** | The programs in one benchmark repository: macro-benches or micro-benches | macro-benches, micro-benches |
 | **category** | A kind of macro program, e.g. Compiler or Static analysis | macro-benches |
 | **tool** | One real-world application in macro-benches, e.g. menhir or cpdf | macro-benches |
 | **group** | A directory of related micro programs, e.g. `simple/` or `multicore/` | micro-benches |
@@ -208,7 +209,7 @@ Terms used consistently in this document (and, ideally, in discussions about it)
 
 | Term | Meaning |
 |---|---|
-| **family** | Which collection of programs a run uses: `macro` or `micro` |
+| **family** | Which suite a run uses: `macro` or `micro` |
 | **feature** | An implementation detail of the OCaml runtime that a program exercises, e.g. weak references. Used to select programs |
 | **requester** | Any client of the Request API: the PR bot, the CLI or scheduled jobs |
 | **command** | The text a user writes, e.g. `/bench size=small`; the same string from the CLI |
